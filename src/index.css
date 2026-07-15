@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply print:bg-white print:text-black;
+  }
+}
+
+/* Custom ruled lines styling for Notes input in print mode */
+.ruled-lines {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 100% 2rem;
+  line-height: 2rem;
+}
+
+/* PDF/Print styling settings to match the A4 Fishermen Catch sheet */
+@media print {
+  /* Set A4 sizing and hide navigation elements */
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+
+  /* Hide print buttons, tabs, navigations, and draft controls */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Force print background colors and text colors */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    font-size: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Force grid columns to render properly in print (Vite dev can sometimes break grids in print) */
+  .print-grid-cols-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .print-grid-cols-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* Page break rules */
+  .page-break-after {
+    page-break-after: always;
+  }
+
+  /* Inputs border styling for print */
+  input, textarea, select {
+    border-bottom: 1px solid #aaa !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 2px !important;
+  }
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
